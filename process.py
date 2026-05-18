@@ -121,6 +121,19 @@ def process_file(mp3_path: Path, episodes_dir: Path) -> bool:
     shutil.move(str(mp3_path), dest)
     log.info("  Moved audio to: %s", dest)
 
+    # Re-encode to CBR so browser seeking is accurate (VBR drifts progressively)
+    cbr_tmp = dest.with_stem(dest.stem + "__cbr")
+    subprocess.run(
+        [
+            "ffmpeg", "-i", str(dest),
+            "-codec:a", "libmp3lame", "-b:a", "128k",
+            str(cbr_tmp), "-y", "-loglevel", "warning",
+        ],
+        check=True,
+    )
+    cbr_tmp.replace(dest)
+    log.info("  Re-encoded to 128k CBR")
+
     return True
 
 
