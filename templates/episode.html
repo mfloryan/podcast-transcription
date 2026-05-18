@@ -18,7 +18,6 @@
     </div>
 
     <div class="legend">
-        <span class="seg high">high confidence</span>
         <span class="seg mid">uncertain</span>
         <span class="seg low">low confidence</span>
         <span class="legend-hint">— click any segment to seek</span>
@@ -53,22 +52,53 @@
             });
         });
 
-        // Highlight the segment matching current playback position
+        // Highlight and scroll to the segment matching current playback position
+        let activeSeg = null;
         player.addEventListener('timeupdate', () => {
             const t = player.currentTime;
+            let newActive = null;
             segments.forEach(seg => {
                 const start = parseFloat(seg.dataset.start);
                 const end = parseFloat(seg.dataset.end);
-                seg.classList.toggle('playing', t >= start && t < end);
+                const playing = t >= start && t < end;
+                seg.classList.toggle('playing', playing);
+                if (playing) newActive = seg;
             });
+            if (newActive && newActive !== activeSeg) {
+                activeSeg = newActive;
+                newActive.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
         });
 
         {% if seek_to is not none %}
-        // Seek to timestamp from search result link
         const seekTo = {{ seek_to }};
+
+        // Scroll to the segment matching seekTo immediately (DOM is ready)
+        const targetSeg = Array.from(segments).find(seg =>
+            parseFloat(seg.dataset.start) <= seekTo && seekTo < parseFloat(seg.dataset.end)
+        );
+        if (targetSeg) {
+            targetSeg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Seek audio (needs metadata loaded first)
         const doSeek = () => { player.currentTime = seekTo; player.play(); };
         if (player.readyState >= 1) { doSeek(); }
         else { player.addEventListener('loadedmetadata', doSeek, { once: true }); }
+        {% endif %}
+
+        {% if search_q %}
+        // Highlight search term in transcript (highlighter-pen style via <mark>)
+        const searchRe = new RegExp(
+            {{ search_q | tojson }}.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+            'gi'
+        );
+        segments.forEach(seg => {
+            if (searchRe.test(seg.textContent)) {
+                searchRe.lastIndex = 0;
+                seg.innerHTML = seg.textContent.replace(searchRe, '<mark>$&</mark>');
+            }
+        });
         {% endif %}
     </script>
 </body>

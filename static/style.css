@@ -135,9 +135,16 @@ audio {
     border-radius: 2px;
 }
 
-.seg.high { color: var(--green); }
+.seg.high { color: var(--text); }
 .seg.mid  { color: var(--yellow); }
 .seg.low  { color: var(--red); }
+
+.transcript mark {
+    background: rgba(245, 166, 35, 0.22);
+    color: inherit;
+    border-radius: 2px;
+    padding: 0 1px;
+}
 
 /* ── Misc ── */
 .empty {

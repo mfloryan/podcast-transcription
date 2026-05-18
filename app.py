@@ -49,7 +49,8 @@ def episode(slug: str):
     if not data:
         abort(404)
     seek_to = request.args.get("t", type=float)
-    return render_template("episode.html", slug=slug, episode=data, seek_to=seek_to)
+    search_q = request.args.get("q", "").strip() or None
+    return render_template("episode.html", slug=slug, episode=data, seek_to=seek_to, search_q=search_q)
 
 
 @app.route("/search")

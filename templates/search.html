@@ -42,7 +42,7 @@
             <ul class="match-list">
                 {% for seg in ep.matches %}
                 <li>
-                    <a href="/episode/{{ ep.slug }}?t={{ seg.start }}">
+                    <a href="/episode/{{ ep.slug }}?t={{ seg.start }}&q={{ q | urlencode }}">
                         {{ seg.text | highlight(q) }}
                     </a>
                 </li>
