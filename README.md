@@ -4,25 +4,23 @@ A local pipeline for transcribing and browsing *Dział Zagraniczny – Podsumowa
 
 ## Requirements
 
-- Python 3.10+
-- [mlx-whisper](https://github.com/ml-explore/mlx-examples/tree/main/whisper) (Apple Silicon)
-- Flask
-- ffmpeg (available on `PATH`)
+- [uv](https://docs.astral.sh/uv/) — handles Python and dependencies
+- ffmpeg available on `PATH`
 - A local Whisper model symlinked as `./whisper-model` (large-v3 recommended)
 
-```bash
-pip install mlx-whisper flask
-```
+No manual virtualenv setup needed — `uv run` handles everything.
 
 ## Transcribing episodes
 
 Drop `.mp3` files into the `in/` folder, then run:
 
 ```bash
-python process.py
+uv run process.py
 ```
 
 Each file is converted to a 16 kHz mono WAV, transcribed, and saved as `episodes/YYYY-MM-DD.json`. The MP3 is moved to `episodes/audio/`. Already-processed episodes are skipped — re-dropping a file into `in/` is safe.
+
+Ctrl+C stops cleanly after the current episode finishes its in-progress step; re-running picks up where you left off.
 
 Options:
 
@@ -34,7 +32,7 @@ Options:
 ## Browsing transcripts
 
 ```bash
-python app.py
+uv run app.py
 ```
 
 Open http://localhost:5000. Click any segment in the transcript to seek the audio player to that point.

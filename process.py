@@ -146,15 +146,18 @@ def main():
     log.info("Found %d MP3 file(s) to consider", len(mp3_files))
     processed = skipped = errors = 0
 
-    for mp3_path in mp3_files:
-        try:
-            if process_file(mp3_path, episodes_dir):
-                processed += 1
-            else:
-                skipped += 1
-        except Exception:
-            log.exception("Failed to process: %s", mp3_path.name)
-            errors += 1
+    try:
+        for mp3_path in mp3_files:
+            try:
+                if process_file(mp3_path, episodes_dir):
+                    processed += 1
+                else:
+                    skipped += 1
+            except Exception:
+                log.exception("Failed to process: %s", mp3_path.name)
+                errors += 1
+    except KeyboardInterrupt:
+        log.info("Interrupted. Re-run to continue from where you left off.")
 
     log.info("Done. Processed: %d  Skipped: %d  Errors: %d", processed, skipped, errors)
 
