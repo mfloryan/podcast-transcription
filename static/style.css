@@ -78,7 +78,16 @@ h1 {
 
 /* ── Audio player ── */
 .player-wrap {
-    margin: 1.5rem 0 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    margin: 0 -1.5rem 1rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.6);
 }
 
 audio {
