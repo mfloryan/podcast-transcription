@@ -1,1 +1,6 @@
 .venv/
+# Source aduio files
+in/
+
+# Processed audio files and metadata
+episodes/

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ episode.metadata.title }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <a href="/" class="back">← All episodes</a>
+        <h1>{{ episode.metadata.title }}</h1>
+        <p class="countries">{{ episode.metadata.countries | join(' · ') }}</p>
+    </header>
+
+    <div class="player-wrap">
+        <audio id="player" controls src="/audio/{{ slug }}"></audio>
+    </div>
+
+    <div class="legend">
+        <span class="seg high">high confidence</span>
+        <span class="seg mid">uncertain</span>
+        <span class="seg low">low confidence</span>
+        <span class="legend-hint">— click any segment to seek</span>
+    </div>
+
+    <div class="transcript" id="transcript">
+        {% for seg in episode.segments %}
+            {% if seg.avg_logprob >= -0.4 %}
+                {% set cls = "high" %}
+            {% elif seg.avg_logprob >= -1.0 %}
+                {% set cls = "mid" %}
+            {% else %}
+                {% set cls = "low" %}
+            {% endif %}
+            <span
+                class="seg {{ cls }}"
+                data-start="{{ seg.start }}"
+                data-end="{{ seg.end }}"
+                title="{{ seg.start | round(1) }} → {{ seg.end | round(1) }}  logprob: {{ seg.avg_logprob | round(2) }}"
+            >{{ seg.text }} </span>
+        {% endfor %}
+    </div>
+
+    <script>
+        const player = document.getElementById('player');
+        const segments = document.querySelectorAll('.transcript .seg');
+
+        segments.forEach(seg => {
+            seg.addEventListener('click', () => {
+                player.currentTime = parseFloat(seg.dataset.start);
+                player.play();
+            });
+        });
+
+        // Highlight the segment matching current playback position
+        player.addEventListener('timeupdate', () => {
+            const t = player.currentTime;
+            segments.forEach(seg => {
+                const start = parseFloat(seg.dataset.start);
+                const end = parseFloat(seg.dataset.end);
+                seg.classList.toggle('playing', t >= start && t < end);
+            });
+        });
+    </script>
+</body>
+</html>

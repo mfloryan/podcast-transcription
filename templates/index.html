@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dział Zagraniczny — Transcripts</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Dział Zagraniczny</h1>
+        <p class="subtitle">Podsumowanie Tygodnia — {{ episodes|length }} episode{{ 's' if episodes|length != 1 }}</p>
+    </header>
+
+    {% if episodes %}
+    <ul class="episode-list">
+        {% for ep in episodes %}
+        <li class="episode-item">
+            <a href="/episode/{{ ep.slug }}">
+                <span class="ep-date">{{ ep.metadata.date }}</span>
+                <span class="ep-countries">{{ ep.metadata.countries | join(' · ') }}</span>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">No episodes yet. Run <code>python process.py</code> to transcribe files from <code>in/</code>.</p>
+    {% endif %}
+</body>
+</html>
