@@ -62,6 +62,14 @@
                 seg.classList.toggle('playing', t >= start && t < end);
             });
         });
+
+        {% if seek_to is not none %}
+        // Seek to timestamp from search result link
+        const seekTo = {{ seek_to }};
+        const doSeek = () => { player.currentTime = seekTo; player.play(); };
+        if (player.readyState >= 1) { doSeek(); }
+        else { player.addEventListener('loadedmetadata', doSeek, { once: true }); }
+        {% endif %}
     </script>
 </body>
 </html>

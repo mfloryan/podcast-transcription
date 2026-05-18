@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 import json
+import re
 from pathlib import Path
 
-from flask import Flask, abort, render_template, send_file
+from flask import Flask, abort, render_template, request, send_file
+from markupsafe import Markup, escape
 
 EPISODES_DIR = Path("episodes")
 
@@ -27,6 +29,15 @@ def load_episode(slug: str):
     return json.loads(json_path.read_text(encoding="utf-8"))
 
 
+@app.template_filter("highlight")
+def highlight_filter(text: str, q: str) -> Markup:
+    safe_text = str(escape(text))
+    highlighted = re.sub(
+        f"({re.escape(q)})", r"<mark>\1</mark>", safe_text, flags=re.IGNORECASE
+    )
+    return Markup(highlighted)
+
+
 @app.route("/")
 def index():
     return render_template("index.html", episodes=load_episodes())
@@ -37,7 +48,38 @@ def episode(slug: str):
     data = load_episode(slug)
     if not data:
         abort(404)
-    return render_template("episode.html", slug=slug, episode=data)
+    seek_to = request.args.get("t", type=float)
+    return render_template("episode.html", slug=slug, episode=data, seek_to=seek_to)
+
+
+@app.route("/search")
+def search():
+    q = request.args.get("q", "").strip()
+    error = None
+    results = []
+
+    if q and len(q) < 3:
+        error = "Enter at least 3 characters."
+    elif q:
+        q_lower = q.lower()
+        for json_path in sorted(EPISODES_DIR.glob("*.json"), reverse=True):
+            try:
+                data = json.loads(json_path.read_text(encoding="utf-8"))
+                matches = [
+                    seg for seg in data["segments"]
+                    if q_lower in seg["text"].lower()
+                ]
+                if matches:
+                    results.append({
+                        "slug": json_path.stem,
+                        "metadata": data["metadata"],
+                        "matches": matches,
+                    })
+            except Exception:
+                pass
+
+    total_matches = sum(len(ep["matches"]) for ep in results)
+    return render_template("search.html", q=q, results=results, error=error, total_matches=total_matches)
 
 
 @app.route("/audio/<slug>")

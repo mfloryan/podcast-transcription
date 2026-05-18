@@ -12,6 +12,11 @@
         <p class="subtitle">Podsumowanie Tygodnia — {{ episodes|length }} episode{{ 's' if episodes|length != 1 }}</p>
     </header>
 
+    <form class="search-form" action="/search" method="get">
+        <input type="text" name="q" placeholder="Search transcripts…" minlength="3">
+        <button type="submit">Search</button>
+    </form>
+
     {% if episodes %}
     <ul class="episode-list">
         {% for ep in episodes %}

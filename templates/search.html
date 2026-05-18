@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search{% if q %} — {{ q }}{% endif %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <a href="/" class="back">← All episodes</a>
+        <h1>Search</h1>
+    </header>
+
+    <form class="search-form" action="/search" method="get">
+        <input
+            type="text"
+            name="q"
+            value="{{ q }}"
+            placeholder="Search transcripts…"
+            minlength="3"
+            autofocus
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    {% if error %}
+        <p class="search-error">{{ error }}</p>
+    {% elif q and not results %}
+        <p class="empty">No matches for <strong>{{ q }}</strong>.</p>
+    {% elif results %}
+        <p class="search-meta">
+            {{ results | length }} episode{{ 's' if results | length != 1 }} matched
+            &mdash; {{ total_matches }} segment{{ 's' if total_matches != 1 }}
+        </p>
+        {% for ep in results %}
+        <div class="search-episode">
+            <div class="search-ep-header">
+                <span class="ep-date">{{ ep.metadata.date }}</span>
+                <span class="ep-countries">{{ ep.metadata.countries | join(' · ') }}</span>
+            </div>
+            <ul class="match-list">
+                {% for seg in ep.matches %}
+                <li>
+                    <a href="/episode/{{ ep.slug }}?t={{ seg.start }}">
+                        {{ seg.text | highlight(q) }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    {% endif %}
+</body>
+</html>

@@ -151,3 +151,88 @@ code {
     border-radius: 3px;
     font-family: inherit;
 }
+
+/* ── Search ── */
+.search-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.search-form input {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+    outline: none;
+}
+.search-form input:focus {
+    border-color: var(--accent);
+}
+
+.search-form button {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--accent);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    white-space: nowrap;
+}
+.search-form button:hover {
+    border-color: var(--accent);
+}
+
+.search-meta {
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.search-error {
+    color: var(--yellow);
+    margin-bottom: 1rem;
+}
+
+.search-episode {
+    margin-bottom: 2rem;
+}
+
+.search-ep-header {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.5rem;
+}
+
+.match-list {
+    list-style: none;
+}
+
+.match-list li {
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.5;
+}
+
+.match-list a {
+    color: var(--text);
+    text-decoration: none;
+}
+.match-list a:hover {
+    color: var(--accent);
+}
+
+mark {
+    background: transparent;
+    color: var(--yellow);
+    font-weight: 600;
+}
