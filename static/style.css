@@ -52,6 +52,29 @@ h1 {
 }
 .back:hover { text-decoration: underline; }
 
+/* ── Warning banner ── */
+.banner-warn {
+    background: rgba(245, 166, 35, 0.1);
+    border: 1px solid rgba(245, 166, 35, 0.35);
+    border-radius: 4px;
+    color: var(--yellow);
+    font-size: 0.8rem;
+    margin-bottom: 1.5rem;
+    padding: 0.6rem 0.9rem;
+}
+
+/* ── Index two-column layout ── */
+.index-layout {
+    display: grid;
+    grid-template-columns: 1fr 230px;
+    gap: 3rem;
+    align-items: start;
+}
+
+@media (max-width: 680px) {
+    .index-layout { grid-template-columns: 1fr; }
+}
+
 /* ── Episode list ── */
 .episode-list { list-style: none; }
 
@@ -75,6 +98,78 @@ h1 {
 }
 
 .ep-countries { flex: 1; }
+
+/* ── Country stats panel ── */
+.country-stats {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    font-size: 0.8rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+.stats-heading {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+    font-weight: normal;
+}
+
+.continent-group {
+    margin-bottom: 1.25rem;
+}
+
+.continent-name {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: normal;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.25rem;
+}
+
+.country-item {
+    border-bottom: 1px solid var(--border);
+}
+
+.country-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.25rem 0;
+    cursor: pointer;
+    list-style: none;
+    color: var(--text);
+    gap: 0.5rem;
+}
+.country-item summary::-webkit-details-marker { display: none; }
+.country-item summary:hover { color: var(--accent); }
+
+.country-count {
+    color: var(--muted);
+    font-size: 0.7rem;
+    flex-shrink: 0;
+}
+
+.country-ep-list {
+    list-style: none;
+    padding: 0.15rem 0 0.35rem 0.6rem;
+}
+
+.country-ep-list a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.75rem;
+    line-height: 1.8;
+    display: block;
+}
+.country-ep-list a:hover { color: var(--accent); }
 
 /* ── Audio player ── */
 .player-wrap {
@@ -133,6 +228,7 @@ audio {
     background: var(--playing-bg);
     outline: 1px solid rgba(255,255,255,0.12);
     border-radius: 2px;
+    font-size: 1.2em;
 }
 
 .seg.high { color: var(--text); }

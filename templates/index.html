@@ -12,24 +12,61 @@
         <p class="subtitle">Podsumowanie Tygodnia — {{ episodes|length }} episode{{ 's' if episodes|length != 1 }}</p>
     </header>
 
-    <form class="search-form" action="/search" method="get">
-        <input type="text" name="q" placeholder="Search transcripts…" minlength="3">
-        <button type="submit">Search</button>
-    </form>
-
-    {% if episodes %}
-    <ul class="episode-list">
-        {% for ep in episodes %}
-        <li class="episode-item">
-            <a href="/episode/{{ ep.slug }}">
-                <span class="ep-date">{{ ep.metadata.date }}</span>
-                <span class="ep-countries">{{ ep.metadata.countries | join(' · ') }}</span>
-            </a>
-        </li>
-        {% endfor %}
-    </ul>
-    {% else %}
-    <p class="empty">No episodes yet. Run <code>python process.py</code> to transcribe files from <code>in/</code>.</p>
+    {% if unmapped_countries %}
+    <div class="banner-warn">
+        Unmapped countries (add to <code>CONTINENT_MAP</code> in <code>app.py</code>):
+        <strong>{{ unmapped_countries | join(', ') }}</strong>
+    </div>
     {% endif %}
+
+    <div class="index-layout">
+
+        <main>
+            <form class="search-form" action="/search" method="get">
+                <input type="text" name="q" placeholder="Search transcripts…" minlength="3">
+                <button type="submit">Search</button>
+            </form>
+
+            {% if episodes %}
+            <ul class="episode-list">
+                {% for ep in episodes %}
+                <li class="episode-item">
+                    <a href="/episode/{{ ep.slug }}">
+                        <span class="ep-date">{{ ep.metadata.date }}</span>
+                        <span class="ep-countries">{{ ep.metadata.countries | join(' · ') }}</span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="empty">No episodes yet. Run <code>uv run process.py</code> to transcribe files from <code>in/</code>.</p>
+            {% endif %}
+        </main>
+
+        {% if country_stats %}
+        <aside class="country-stats">
+            <h2 class="stats-heading">Countries</h2>
+            {% for group in country_stats %}
+            <div class="continent-group">
+                <h3 class="continent-name">{{ group.continent }}</h3>
+                {% for country in group.countries %}
+                <details class="country-item">
+                    <summary>
+                        <span class="country-name">{{ country.name }}</span>
+                        <span class="country-count">{{ country.count }}</span>
+                    </summary>
+                    <ul class="country-ep-list">
+                        {% for ep in country.episodes %}
+                        <li><a href="/episode/{{ ep.slug }}">{{ ep.date }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </details>
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </aside>
+        {% endif %}
+
+    </div>
 </body>
 </html>

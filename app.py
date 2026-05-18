@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import json
 import re
+from collections import defaultdict
 from pathlib import Path
 
 from flask import Flask, abort, render_template, request, send_file
@@ -9,6 +10,95 @@ from markupsafe import Markup, escape
 EPISODES_DIR = Path("episodes")
 
 app = Flask(__name__)
+
+# Polish country name → continent. Add entries here as new countries appear.
+CONTINENT_MAP = {
+    # Africa
+    "Algieria": "Africa",
+    "Etiopia": "Africa",
+    "Kenia": "Africa",
+    "Maroko": "Africa",
+    "Nigeria": "Africa",
+    "RPA": "Africa",
+    "Rwanda": "Africa",
+    "Rwanda i RPA": "Africa",
+    "Somalia": "Africa",
+    # Asia
+    "Afganistan": "Asia",
+    "Chiny": "Asia",
+    "Irak": "Asia",
+    "Iran": "Asia",
+    "Indie": "Asia",
+    "Indonezja": "Asia",
+    "Izrael": "Asia",
+    "Japonia": "Asia",
+    "Korea Południowa": "Asia",
+    "Mongolia": "Asia",
+    "Nepal": "Asia",
+    "Pakistan": "Asia",
+    "Palestyna": "Asia",
+    "Tajlandia": "Asia",
+    "Wietnam": "Asia",
+    # Europe
+    "Francja": "Europe",
+    "Niemcy": "Europe",
+    "Rosja": "Europe",
+    "Turcja": "Europe",
+    "Ukraina": "Europe",
+    "Wielka Brytania": "Europe",
+    # North America
+    "Antigua i Barbuda": "North America",
+    "Antigua i Barbuda oraz Saint Vincent i Grenadyny": "North America",
+    "Kanada": "North America",
+    "Meksyk": "North America",
+    "Portoryko": "North America",
+    "Saint Vincent i Grenadyny": "North America",
+    "Stany Zjednoczone": "North America",
+    "USA": "North America",
+    # South America
+    "Argentyna": "South America",
+    "Brazylia": "South America",
+    "Chile": "South America",
+    "Ekwador": "South America",
+    "Peru": "South America",
+    "Urugwaj": "South America",
+    "Wenezuela": "South America",
+    # Oceania
+    "Australia": "Oceania",
+    "Palau": "Oceania",
+    "Samoa": "Oceania",
+    "Wyspy Cooka": "Oceania",
+}
+
+CONTINENT_ORDER = ["Africa", "Asia", "South America", "North America", "Oceania", "Europe", "Other"]
+
+
+def build_country_stats(episodes: list) -> tuple[list, list]:
+    """Returns (continent_groups, unmapped_countries)."""
+    country_episodes = defaultdict(list)
+    for ep in episodes:
+        for country in ep["metadata"]["countries"]:
+            country_episodes[country].append({"slug": ep["slug"], "date": ep["metadata"]["date"]})
+
+    by_continent = defaultdict(list)
+    unmapped = []
+    for country, eps in country_episodes.items():
+        continent = CONTINENT_MAP.get(country)
+        if continent is None:
+            unmapped.append(country)
+            continent = "Other"
+        by_continent[continent].append({
+            "name": country,
+            "count": len(eps),
+            "episodes": sorted(eps, key=lambda e: e["date"], reverse=True),
+        })
+
+    result = []
+    for continent in CONTINENT_ORDER:
+        if continent in by_continent:
+            countries = sorted(by_continent[continent], key=lambda c: (-c["count"], c["name"]))
+            result.append({"continent": continent, "countries": countries})
+    return result, sorted(unmapped)
 
 
 def load_episodes():
@@ -40,7 +130,9 @@ def highlight_filter(text: str, q: str) -> Markup:
 
 @app.route("/")
 def index():
-    return render_template("index.html", episodes=load_episodes())
+    episodes = load_episodes()
+    country_groups, unmapped = build_country_stats(episodes)
+    return render_template("index.html", episodes=episodes, country_stats=country_groups, unmapped_countries=unmapped)
 
 
 @app.route("/episode/<slug>")
