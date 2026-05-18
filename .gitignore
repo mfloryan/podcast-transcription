@@ -4,3 +4,6 @@ in/
 
 # Processed audio files and metadata
 episodes/
+
+# Ignore the model link
+whisper-model
