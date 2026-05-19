@@ -35,6 +35,7 @@
                         <div class="ep-header">
                             <span class="ep-date">{{ ep.metadata.date }}</span>
                             <span class="ep-countries">{{ ep.metadata.countries | join(' · ') }}</span>
+                            {% if ep.duration %}<span class="ep-duration">⏱️ {{ ep.duration }}</span>{% endif %}
                         </div>
                         {% if ep.metadata.summary_short %}
                         <div class="ep-summary">{{ ep.metadata.summary_short | markdown }}</div>

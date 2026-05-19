@@ -80,12 +80,22 @@ def build_country_stats(episodes: list) -> tuple[list, list]:
     return result, sorted(unmapped)
 
 
+def format_duration(seconds: float) -> str:
+    total = int(seconds)
+    h, m = divmod(total // 60, 60)
+    if h:
+        return f"{h}h {m:02d}m"
+    return f"{m}m"
+
+
 def load_episodes():
     episodes = []
     for json_path in sorted(EPISODES_DIR.glob("*.json"), reverse=True):
         try:
             data = json.loads(json_path.read_text(encoding="utf-8"))
-            episodes.append({"slug": json_path.stem, "metadata": data["metadata"]})
+            segments = data.get("segments", [])
+            duration = format_duration(segments[-1]["end"]) if segments else None
+            episodes.append({"slug": json_path.stem, "metadata": data["metadata"], "duration": duration})
         except Exception:
             pass
     return episodes

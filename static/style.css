@@ -101,6 +101,13 @@ h1 {
     width: 6.5rem;
 }
 
+.ep-duration {
+    color: var(--muted);
+    font-size: 0.8rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
 .ep-countries { flex: 1; }
 
 .ep-summary {
