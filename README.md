@@ -7,8 +7,17 @@ A local pipeline for transcribing and browsing *Dział Zagraniczny – Podsumowa
 - [uv](https://docs.astral.sh/uv/) — handles Python and dependencies
 - ffmpeg available on `PATH`
 - A local Whisper model symlinked as `./whisper-model` (large-v3 recommended)
+- A local Bielik LLM at `./llm-model` for summaries (see below)
 
 No manual virtualenv setup needed — `uv run` handles everything.
+
+## Downloading the LLM
+
+Summaries use [Bielik-11B](https://huggingface.co/speakleash/Bielik-11B-v3.0-Instruct-MLX-8bit), a Polish-native model in MLX format (~11 GB):
+
+```bash
+huggingface-cli download speakleash/Bielik-11B-v3.0-Instruct-MLX-8bit --local-dir ./llm-model
+```
 
 ## Transcribing episodes
 
@@ -28,6 +37,16 @@ Options:
 --in-dir PATH        Input folder (default: in)
 --episodes-dir PATH  Output directory (default: episodes)
 ```
+
+## Generating summaries
+
+Once episodes are transcribed, generate Polish summaries with Bielik:
+
+```bash
+uv run summarize.py
+```
+
+Already-summarised episodes are skipped automatically. Use `--force` to regenerate all. Summaries are stored in each episode's JSON and shown on the index page and episode view.
 
 ## Browsing transcripts
 

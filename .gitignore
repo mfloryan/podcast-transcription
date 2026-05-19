@@ -5,5 +5,6 @@ in/
 # Processed audio files and metadata
 episodes/
 
-# Ignore the model link
+# Ignore the model links
 whisper-model
+llm-model
