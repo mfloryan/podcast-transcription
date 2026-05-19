@@ -4,6 +4,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+import markdown as md
 from flask import Flask, abort, render_template, request, send_file
 from markupsafe import Markup, escape
 
@@ -117,6 +118,11 @@ def load_episode(slug: str):
     if not json_path.exists():
         return None
     return json.loads(json_path.read_text(encoding="utf-8"))
+
+
+@app.template_filter("markdown")
+def markdown_filter(text: str) -> Markup:
+    return Markup(md.markdown(text, extensions=["nl2br"]))
 
 
 @app.template_filter("highlight")
