@@ -30,6 +30,7 @@ CONTINENT_MAP = {
     "Rwanda i RPA": "Africa",
     "Somalia": "Africa",
     "Tunezja": "Africa",
+    "Uganda": "Africa",
     # Asia
     "Afganistan": "Asia",
     "Arabia Saudyjska": "Asia",
@@ -48,7 +49,6 @@ CONTINENT_MAP = {
     "Pakistan": "Asia",
     "Palestyna": "Asia",
     "Tajlandia": "Asia",
-    "Uganda": "Asia",
     "Wietnam": "Asia",
     # Europe
     "Francja": "Europe",
