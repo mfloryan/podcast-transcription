@@ -37,10 +37,16 @@
                             <span class="ep-countries">{{ ep.metadata.countries | join(' · ') }}</span>
                             {% if ep.duration %}<span class="ep-duration">⏱️ {{ ep.duration }}</span>{% endif %}
                         </div>
-                        {% if ep.metadata.summary_short %}
-                        <div class="ep-summary">{{ ep.metadata.summary_short | markdown }}</div>
-                        {% elif ep.metadata.summary %}
-                        <div class="ep-summary">{{ ep.metadata.summary | truncate(180) }}</div>
+                        {% if ep.metadata.summary_short or ep.metadata.summary %}
+                        <div class="ep-summary-wrap">
+                            <div class="ep-summary">
+                                {% if ep.metadata.summary_short %}
+                                    {{ ep.metadata.summary_short | markdown }}
+                                {% else %}
+                                    {{ ep.metadata.summary | truncate(180) }}
+                                {% endif %}
+                            </div>
+                        </div>
                         {% endif %}
                     </a>
                 </li>
