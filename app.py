@@ -12,83 +12,44 @@ EPISODES_DIR = Path("episodes")
 
 app = Flask(__name__)
 
-# Polish country name → continent. Add entries here as new countries appear.
-CONTINENT_MAP = {
-    # Africa
-    "Algieria": "Africa",
-    "Demokratyczna Republika Konga": "Africa",
-    "Etiopia": "Africa",
-    "Ghana": "Africa",
-    "Kenia": "Africa",
-    "Komory": "Africa",
-    "Maroko": "Africa",
-    "Nigeria": "Africa",
-    "Niger": "Africa",
-    "Republika Konga": "Africa",
-    "RPA": "Africa",
-    "Rwanda": "Africa",
-    "Rwanda i RPA": "Africa",
-    "Somalia": "Africa",
-    "Tunezja": "Africa",
-    "Uganda": "Africa",
-    # Asia
-    "Afganistan": "Asia",
-    "Arabia Saudyjska": "Asia",
-    "Bhutan": "Asia",
-    "Chiny": "Asia",
-    "Irak": "Asia",
-    "Iran": "Asia",
-    "Indie": "Asia",
-    "Indonezja": "Asia",
-    "Izrael": "Asia",
-    "Japonia": "Asia",
-    "Kazachstan": "Asia",
-    "Korea Południowa": "Asia",
-    "Mongolia": "Asia",
-    "Nepal": "Asia",
-    "Pakistan": "Asia",
-    "Palestyna": "Asia",
-    "Tajlandia": "Asia",
-    "Wietnam": "Asia",
-    # Europe
-    "Francja": "Europe",
-    "Hiszpania": "Europe",
-    "Niemcy": "Europe",
-    "Rosja": "Europe",
-    "Turcja": "Europe",
-    "Ukraina": "Europe",
-    "Wielka Brytania": "Europe",
-    # North America
-    "Antigua i Barbuda": "North America",
-    "Kanada": "North America",
-    "Meksyk": "North America",
-    "Portoryko": "North America",
-    "Saint Vincent i Grenadyny": "North America",
-    "Stany Zjednoczone": "North America",
-    "USA": "North America",
-    # South America
-    "Argentyna": "South America",
-    "Brazylia": "South America",
-    "Chile": "South America",
-    "Ekwador": "South America",
-    "Jamajka": "South America",
-    "Kuba": "South America",
-    "Kostaryka": "South America",
-    "Peru": "South America",
-    "Trynidad i Tobago": "South America",
-    "Urugwaj": "South America",
-    "Wenezuela": "South America",
-
-    # Oceania
-    "Australia": "Oceania",
-    "Nowa Kaledonia": "Oceania",
-    "Nowa Zelandia": "Oceania",
-    "Palau": "Oceania",
-    "Samoa": "Oceania",
-    "Wyspy Cooka": "Oceania",
+_CONTINENTS = {
+    "Afryka": [
+        "Algieria", "Demokratyczna Republika Konga", "Etiopia",
+        "Ghana", "Kenia", "Komory", "Maroko", "Nigeria", "Niger",
+        "Republika Konga", "RPA", "Rwanda", "Rwanda i RPA",
+        "Somalia", "Tunezja", "Uganda",
+    ],
+    "Azja": [
+        "Afganistan", "Arabia Saudyjska", "Bhutan", "Chiny",
+        "Irak", "Iran", "Indie", "Indonezja", "Izrael", "Japonia",
+        "Kazachstan", "Korea Południowa", "Mongolia", "Nepal",
+        "Pakistan", "Palestyna", "Tajlandia", "Wietnam",
+    ],
+    "Europa": [
+        "Francja", "Hiszpania", "Niemcy", "Rosja",
+        "Turcja", "Ukraina", "Wielka Brytania",
+    ],
+    "Ameryka Północna": [
+        "Antigua i Barbuda", "Kanada", "Meksyk", "Portoryko",
+        "Saint Vincent i Grenadyny", "Stany Zjednoczone", "USA",
+    ],
+    "Ameryka Południowa": [
+        "Argentyna", "Brazylia", "Chile", "Ekwador", "Jamajka",
+        "Kuba", "Kostaryka", "Peru", "Trynidad i Tobago", "Urugwaj", "Wenezuela",
+    ],
+    "Oceania": [
+        "Australia", "Nowa Kaledonia", "Nowa Zelandia", "Palau", "Samoa", "Wyspy Cooka",
+    ],
 }
 
-CONTINENT_ORDER = ["Africa", "Asia", "South America", "North America", "Oceania", "Europe", "Other"]
+# Add new countries to _CONTINENTS above; this map is derived automatically.
+CONTINENT_MAP = {
+    country: continent
+    for continent, countries in _CONTINENTS.items()
+    for country in countries
+}
+
+CONTINENT_ORDER = ["Afryka", "Azja", "Ameryka Południowa", "Ameryka Północna", "Oceania", "Europa", "Nieokreślony"]
 
 
 def build_country_stats(episodes: list) -> tuple[list, list]:
@@ -104,7 +65,7 @@ def build_country_stats(episodes: list) -> tuple[list, list]:
         continent = CONTINENT_MAP.get(country)
         if continent is None:
             unmapped.append(country)
-            continent = "Other"
+            continent = "Nieokreślony"
         by_continent[continent].append({
             "name": country,
             "count": len(eps),
