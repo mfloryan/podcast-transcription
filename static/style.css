@@ -79,15 +79,19 @@ h1 {
 .episode-list { list-style: none; }
 
 .episode-item a {
-    display: flex;
-    gap: 1.5rem;
+    display: block;
     padding: 0.65rem 0;
     border-bottom: 1px solid var(--border);
     color: var(--text);
     text-decoration: none;
-    align-items: baseline;
 }
 .episode-item a:hover .ep-countries { color: var(--accent); }
+
+.ep-header {
+    display: flex;
+    gap: 1.5rem;
+    align-items: baseline;
+}
 
 .ep-date {
     color: var(--muted);
@@ -98,6 +102,13 @@ h1 {
 }
 
 .ep-countries { flex: 1; }
+
+.ep-summary {
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    margin-top: 0.2rem;
+}
 
 /* ── Country stats panel ── */
 .country-stats {
@@ -170,6 +181,22 @@ h1 {
     display: block;
 }
 .country-ep-list a:hover { color: var(--accent); }
+
+/* ── Episode summary ── */
+.summary {
+    background: var(--surface);
+    border-left: 2px solid var(--border);
+    border-radius: 0 4px 4px 0;
+    color: var(--text);
+    font-size: 0.85rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 1rem;
+}
+.summary p { margin-bottom: 0.5rem; }
+.summary p:last-child { margin-bottom: 0; }
+.summary strong { color: var(--accent); font-weight: 600; }
+.summary em { color: var(--muted); font-style: italic; }
 
 /* ── Audio player ── */
 .player-wrap {

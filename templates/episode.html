@@ -13,6 +13,10 @@
         <p class="countries">{{ episode.metadata.countries | join(' · ') }}</p>
     </header>
 
+    {% if episode.metadata.summary %}
+    <div class="summary">{{ episode.metadata.summary | markdown }}</div>
+    {% endif %}
+
     <div class="player-wrap">
         <audio id="player" controls src="/audio/{{ slug }}"></audio>
     </div>
