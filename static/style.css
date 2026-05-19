@@ -94,11 +94,10 @@ h1 {
 }
 
 .ep-date {
-    color: var(--muted);
-    font-size: 0.8rem;
+    font-size: 0.9rem;
+    font-weight: 600;
     white-space: nowrap;
     flex-shrink: 0;
-    width: 6.5rem;
 }
 
 .ep-duration {

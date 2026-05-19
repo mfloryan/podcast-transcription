@@ -33,7 +33,7 @@
                 <li class="episode-item">
                     <a href="/episode/{{ ep.slug }}">
                         <div class="ep-header">
-                            <span class="ep-date">{{ ep.metadata.date }}</span>
+                            <span class="ep-date">🗓️ {{ ep.metadata.date }}</span>
                             <span class="ep-countries">{{ ep.metadata.countries | join(' · ') }}</span>
                             {% if ep.duration %}<span class="ep-duration">⏱️ {{ ep.duration }}</span>{% endif %}
                         </div>
