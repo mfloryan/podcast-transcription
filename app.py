@@ -14,31 +14,35 @@ app = Flask(__name__)
 
 _CONTINENTS = {
     "Afryka": [
-        "Algieria", "Demokratyczna Republika Konga", "Etiopia",
-        "Ghana", "Kenia", "Komory", "Maroko", "Nigeria", "Niger",
+        "Algieria", "Burkina Faso", "Demokratyczna Republika Konga", "Dżibuti",
+        "Egipt", "Etiopia", "Ghana", "Kamerun", "Kenia", "Komory",
+        "Madagaskar", "Malawi", "Mali", "Maroko", "Nigeria", "Niger",
         "Republika Konga", "RPA", "Rwanda", "Rwanda i RPA",
-        "Somalia", "Tunezja", "Uganda",
+        "Somalia", "Tunezja", "Uganda", "Wybrzeże Kości Słoniowej", "Zambia", "Zimbabwe",
     ],
     "Azja": [
-        "Afganistan", "Arabia Saudyjska", "Bhutan", "Chiny",
-        "Irak", "Iran", "Indie", "Indonezja", "Izrael", "Japonia",
-        "Kazachstan", "Korea Południowa", "Mongolia", "Nepal",
-        "Pakistan", "Palestyna", "Tajlandia", "Wietnam",
+        "Afganistan", "Arabia Saudyjska", "Bangladesz", "Bhutan", "Chiny",
+        "Filipiny", "Hong Kong", "Irak", "Iran", "Indie", "Indonezja",
+        "Izrael", "Japonia", "Kambodża", "Kazachstan", "Kirgistan",
+        "Korea Południowa", "Laos", "Malezja", "Mongolia", "Nepal",
+        "Pakistan", "Palestyna", "Singapur", "Tajlandia", "Wietnam",
     ],
     "Europa": [
         "Francja", "Hiszpania", "Niemcy", "Rosja",
-        "Turcja", "Ukraina", "Wielka Brytania",
+        "Turcja", "Ukraina", "Wielka Brytania", "Włochy",
     ],
     "Ameryka Północna": [
-        "Antigua i Barbuda", "Kanada", "Meksyk", "Portoryko",
-        "Saint Vincent i Grenadyny", "Stany Zjednoczone", "USA",
+        "Antigua i Barbuda", "Haiti", "Kanada", "Karaiby", "Meksyk", "Nikaragua",
+        "Portoryko", "Saint Vincent i Grenadyny", "Stany Zjednoczone", "USA",
     ],
     "Ameryka Południowa": [
-        "Argentyna", "Brazylia", "Chile", "Ekwador", "Jamajka",
-        "Kuba", "Kostaryka", "Peru", "Trynidad i Tobago", "Urugwaj", "Wenezuela",
+        "Argentyna", "Boliwia", "Brazylia", "Chile", "Ekwador", "Gujana",
+        "Jamajka", "Kuba", "Kolumbia", "Kostaryka", "Peru",
+        "Trynidad i Tobago", "Urugwaj", "Wenezuela",
     ],
     "Oceania": [
-        "Australia", "Nowa Kaledonia", "Nowa Zelandia", "Palau", "Samoa", "Wyspy Cooka",
+        "Australia", "Nowa Kaledonia", "Nowa Zelandia", "Palau",
+        "Papua-Nowa Gwinea", "Samoa", "Wyspy Cooka",
     ],
 }
 
